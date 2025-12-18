@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee KPI Dashboard – Profitability & Pricing Analysis</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: #1f2937;
+        color: #fff;
+      }
+      .sidebar h4 {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #374151;
+      }
+      .sidebar a {
+        color: #cbd5e1;
+        padding: 15px 20px;
+        display: block;
+        text-decoration: none;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #374151;
+        color: #fff;
+      }
+      .main-content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+      .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+      .metric-icon {
+        font-size: 32px;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Mr. Dad Coffee</h4>
+      <a href="index.html">Executive Overview</a>
+      <a href="branch_performance.html">Branch Performance</a>
+      <a href="revenue_analytics.html">Revenue Analytics</a>
+      <a href="cup_volume_and_demand.html">Cup Volume</a>
+      <a href="material_usage_and_cost_control.html">Material Usage</a>
+      <a href="coffee_bean_milk_deep_dive_dashboard.html"
+        >Coffee Bean & Milk Deep Dive</a
+      >
+      <a href="inventory_management.html">Inventory</a>
+      <a href="waste_and_loss_monitoring.html">Waste & Loss</a>
+      <a href="profitabilities_and_pricing_analysis.html" class="active"
+        >Profitability</a
+      >
+      <a href="staff_productivities.html">Staff Productivity</a>
+      <a href="forecasting.html">Forecasting</a>
+    </div>
+
+    <div class="main-content">
+      <h2 class="mb-4">Profitability & Pricing Analysis</h2>
+
+      <!-- KPI Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Total Revenue</h6>
+                <h4>$145,000</h4>
+                <small class="text-success">Monthly</small>
+              </div>
+              <i class="bi bi-cash-stack metric-icon text-success"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Total Cost</h6>
+                <h4>$81,200</h4>
+                <small class="text-danger">Material + Operational</small>
+              </div>
+              <i class="bi bi-wallet2 metric-icon text-danger"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Gross Profit</h6>
+                <h4>$63,800</h4>
+                <small class="text-success">44% Margin</small>
+              </div>
+              <i class="bi bi-graph-up-arrow metric-icon text-success"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Average Price per Cup</h6>
+                <h4>$3.25</h4>
+                <small class="text-primary">Pricing Strategy</small>
+              </div>
+              <i class="bi bi-currency-dollar metric-icon text-primary"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Profit Margin by Branch</h5>
+            <canvas id="profitBranchChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Product Profitability</h5>
+            <canvas id="profitProductChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Table -->
+      <div class="card p-4">
+        <h5 class="mb-3">Pricing & Profit Detail</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Product</th>
+                <th>Average Price</th>
+                <th>Cost per Unit</th>
+                <th>Gross Profit</th>
+                <th>Margin %</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Espresso</td>
+                <td>$3.00</td>
+                <td>$0.85</td>
+                <td>$2.15</td>
+                <td class="text-success">71.6%</td>
+                <td>Maintain</td>
+              </tr>
+              <tr>
+                <td>Cappuccino</td>
+                <td>$3.50</td>
+                <td>$1.15</td>
+                <td>$2.35</td>
+                <td class="text-success">67.1%</td>
+                <td>Maintain</td>
+              </tr>
+              <tr>
+                <td>Latte</td>
+                <td>$3.75</td>
+                <td>$1.40</td>
+                <td>$2.35</td>
+                <td class="text-success">62.7%</td>
+                <td>Adjust if needed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      new Chart(document.getElementById("profitBranchChart"), {
+        type: "bar",
+        data: {
+          labels: ["Branch A", "Branch B", "Branch C", "Branch D"],
+          datasets: [
+            { label: "Gross Profit ($)", data: [15000, 17000, 16000, 15800] },
+          ],
+        },
+      });
+
+      new Chart(document.getElementById("profitProductChart"), {
+        type: "pie",
+        data: {
+          labels: ["Espresso", "Cappuccino", "Latte", "Other"],
+          datasets: [{ data: [21500, 23500, 23500, 4500] }],
+        },
+      });
+    </script>
+    <script src="components/timeframe-filter-global.js"></script>
+  </body>
+</html>

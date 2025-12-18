@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee KPI Dashboard – Executive Overview</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Flatpickr -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: #1f2937;
+        color: #fff;
+      }
+      .sidebar h4 {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #374151;
+      }
+      .sidebar a {
+        color: #cbd5e1;
+        padding: 15px 20px;
+        display: block;
+        text-decoration: none;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #374151;
+        color: #fff;
+      }
+      .main-content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+      .kpi-card {
+        border-radius: 16px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        border: none;
+      }
+      .kpi-icon {
+        font-size: 32px;
+        opacity: 0.85;
+      }
+      .trend-up {
+        color: #16a34a;
+      }
+      .trend-down {
+        color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Mr. Dad Coffee</h4>
+      <a href="index.html" class="active">Executive Overview</a>
+      <a href="branch_performance.html">Branch Performance</a>
+      <a href="revenue_analytics.html">Revenue Analytics</a>
+      <a href="cup_volume_and_demand.html">Cup Volume</a>
+      <a href="material_usage_and_cost_control.html">Material Usage</a>
+      <a href="coffee_bean_milk_deep_dive_dashboard.html"
+        >Coffee Bean & Milk Deep Dive</a
+      >
+      <a href="inventory_management.html">Inventory</a>
+      <a href="waste_and_loss_monitoring.html">Waste & Loss</a>
+      <a href="profitabilities_and_pricing_analysis.html">Profitability</a>
+      <a href="staff_productivities.html">Staff Productivity</a>
+      <a href="forecasting.html">Forecasting</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2 class="mb-2">Executive Overview</h2>
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <!-- Selected Timeframe Display -->
+        <p id="selectedTimeframe" class="text-secondary mb-3">
+          Timeframe: Last Week
+        </p>
+
+        <!-- Filter Button -->
+        <div class="mb-3 me-3">
+          <div class="dropdown">
+            <button
+              class="btn btn-primary dropdown-toggle"
+              type="button"
+              id="filterDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              Filter Timeframe
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="filterDropdown">
+              <li>
+                <a class="dropdown-item" href="#" data-range="today">Today</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" data-range="lastWeek"
+                  >Last Week</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" data-range="lastMonth"
+                  >Last Month</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" data-range="last3Month"
+                  >Last 3 Months</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" data-range="last6Month"
+                  >Last 6 Months</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#" data-range="lastYear"
+                  >Last Year</a
+                >
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item" href="#" data-range="custom"
+                  >Custom Range...</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card p-3" id="totalRevenueCard">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6>Total Revenue</h6>
+                <h3>$0</h3>
+                <small class="trend-up"
+                  ><i class="bi bi-arrow-up"></i> +0%</small
+                >
+              </div>
+              <i class="bi bi-cash-stack kpi-icon text-success"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card p-3" id="totalCupsCard">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6>Total Cups Sold</h6>
+                <h3>0</h3>
+                <small class="trend-up"
+                  ><i class="bi bi-arrow-up"></i> +0%</small
+                >
+              </div>
+              <i class="bi bi-cup-hot-fill kpi-icon text-warning"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card p-3" id="grossProfitCard">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6>Gross Profit</h6>
+                <h3>$0</h3>
+                <small class="trend-up"
+                  ><i class="bi bi-arrow-up"></i> +0%</small
+                >
+              </div>
+              <i class="bi bi-graph-up-arrow kpi-icon text-primary"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card kpi-card p-3" id="profitMarginCard">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6>Profit Margin</h6>
+                <h3>0%</h3>
+                <small class="trend-down"
+                  ><i class="bi bi-arrow-down"></i> -0%</small
+                >
+              </div>
+              <i class="bi bi-percent kpi-icon text-danger"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Date Range Modal -->
+      <div
+        class="modal fade"
+        id="customDateModal"
+        tabindex="-1"
+        aria-labelledby="customDateModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="customDateModalLabel">
+                Custom Date Range
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <label>Select Range:</label>
+              <input type="text" id="customDateRange" class="form-control" />
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="applyCustomFilter"
+              >
+                Apply
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card kpi-card p-4">
+            <h5>Revenue Trend</h5>
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card kpi-card p-4">
+            <h5>Revenue by Branch</h5>
+            <canvas id="branchChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Generate 6 months of daily test data
+      const revenueData = {
+        labels: [],
+        revenue: [],
+        branch: {
+          "Branch A": [],
+          "Branch B": [],
+          "Branch C": [],
+          "Branch D": [],
+        },
+        cupsSold: [],
+        grossProfit: [],
+      };
+      const startDate = new Date();
+      startDate.setMonth(startDate.getMonth() - 6);
+      for (
+        let d = new Date(startDate);
+        d <= new Date();
+        d.setDate(d.getDate() + 1)
+      ) {
+        const dateStr = d.toISOString().split("T")[0];
+        revenueData.labels.push(dateStr);
+        revenueData.revenue.push(Math.floor(Math.random() * 10000) + 10000);
+        revenueData.branch["Branch A"].push(
+          Math.floor(Math.random() * 50) + 20
+        );
+        revenueData.branch["Branch B"].push(
+          Math.floor(Math.random() * 50) + 15
+        );
+        revenueData.branch["Branch C"].push(
+          Math.floor(Math.random() * 30) + 10
+        );
+        revenueData.branch["Branch D"].push(Math.floor(Math.random() * 30) + 5);
+        const totalCups =
+          revenueData.branch["Branch A"].slice(-1)[0] +
+          revenueData.branch["Branch B"].slice(-1)[0] +
+          revenueData.branch["Branch C"].slice(-1)[0] +
+          revenueData.branch["Branch D"].slice(-1)[0];
+        revenueData.cupsSold.push(totalCups);
+        revenueData.grossProfit.push(
+          Math.floor(
+            revenueData.revenue.slice(-1)[0] * (0.4 + Math.random() * 0.2)
+          )
+        );
+      }
+
+      // Initialize Charts
+      const revenueChart = new Chart(document.getElementById("revenueChart"), {
+        type: "line",
+        data: {
+          labels: revenueData.labels,
+          datasets: [
+            {
+              label: "Revenue ($)",
+              data: revenueData.revenue,
+              fill: true,
+              tension: 0.4,
+            },
+          ],
+        },
+        options: { responsive: true },
+      });
+      const branchChart = new Chart(document.getElementById("branchChart"), {
+        type: "doughnut",
+        data: {
+          labels: Object.keys(revenueData.branch),
+          datasets: [
+            {
+              data: Object.values(revenueData.branch).map((arr) =>
+                arr.reduce((a, b) => a + b, 0)
+              ),
+            },
+          ],
+        },
+        options: { responsive: true },
+      });
+
+      // Predefined date ranges
+      function getDateRange(range) {
+        const today = new Date();
+        let start,
+          end = today;
+        switch (range) {
+          case "today":
+            start = today;
+            break;
+          case "lastWeek":
+            start = new Date(today);
+            start.setDate(today.getDate() - 7);
+            break;
+          case "lastMonth":
+            start = new Date(today);
+            start.setMonth(today.getMonth() - 1);
+            break;
+          case "last3Month":
+            start = new Date(today);
+            start.setMonth(today.getMonth() - 3);
+            break;
+          case "last6Month":
+            start = new Date(today);
+            start.setMonth(today.getMonth() - 6);
+            break;
+          case "lastYear":
+            start = new Date(today);
+            start.setFullYear(today.getFullYear() - 1);
+            break;
+          default:
+            start = today;
+        }
+        return [
+          start.toISOString().split("T")[0],
+          end.toISOString().split("T")[0],
+        ];
+      }
+
+      // Apply filter function (update charts + KPIs)
+      function applyFilter([start, end], labelText) {
+        document.getElementById("selectedTimeframe").innerText =
+          "Timeframe: " + labelText;
+        const filteredLabels = [],
+          filteredRevenue = [],
+          filteredCups = [],
+          filteredGross = [];
+        const filteredBranch = {
+          "Branch A": 0,
+          "Branch B": 0,
+          "Branch C": 0,
+          "Branch D": 0,
+        };
+
+        revenueData.labels.forEach((date, idx) => {
+          if (date >= start && date <= end) {
+            filteredLabels.push(date);
+            filteredRevenue.push(revenueData.revenue[idx]);
+            filteredCups.push(revenueData.cupsSold[idx]);
+            filteredGross.push(revenueData.grossProfit[idx]);
+            Object.keys(revenueData.branch).forEach((branch) => {
+              filteredBranch[branch] += revenueData.branch[branch][idx];
+            });
+          }
+        });
+
+        revenueChart.data.labels = filteredLabels;
+        revenueChart.data.datasets[0].data = filteredRevenue;
+        revenueChart.update();
+
+        branchChart.data.datasets[0].data = Object.values(filteredBranch);
+        branchChart.update();
+
+        const totalRevenue = filteredRevenue.reduce((a, b) => a + b, 0);
+        const totalCups = filteredCups.reduce((a, b) => a + b, 0);
+        const totalGrossProfit = filteredGross.reduce((a, b) => a + b, 0);
+        const profitMargin =
+          totalRevenue > 0
+            ? ((totalGrossProfit / totalRevenue) * 100).toFixed(1)
+            : 0;
+
+        document.querySelector("#totalRevenueCard h3").innerText =
+          "$" + totalRevenue.toLocaleString();
+        document.querySelector("#totalCupsCard h3").innerText =
+          totalCups.toLocaleString();
+        document.querySelector("#grossProfitCard h3").innerText =
+          "$" + totalGrossProfit.toLocaleString();
+        document.querySelector("#profitMarginCard h3").innerText =
+          profitMargin + "%";
+      }
+
+      // Dropdown logic
+      document.querySelectorAll(".dropdown-item").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          e.preventDefault();
+          const range = item.dataset.range;
+          if (range === "custom") {
+            new bootstrap.Modal(
+              document.getElementById("customDateModal")
+            ).show();
+            return;
+          }
+          applyFilter(getDateRange(range), item.innerText);
+        });
+      });
+
+      // Flatpickr for custom range
+      flatpickr("#customDateRange", { mode: "range", dateFormat: "Y-m-d" });
+      document
+        .getElementById("applyCustomFilter")
+        .addEventListener("click", () => {
+          const range = document.getElementById("customDateRange").value;
+          if (!range) return alert("Please select a date range!");
+          const [start, end] = range.split(" to ");
+          applyFilter([start, end], `Custom: ${range}`);
+          bootstrap.Modal.getInstance(
+            document.getElementById("customDateModal")
+          ).hide();
+        });
+
+      // Default filter: Last Week
+      applyFilter(getDateRange("lastWeek"), "Last Week");
+    </script>
+    <script src="components/timeframe-filter-global.js"></script>
+  </body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee KPI Dashboard – Forecasting & Demand Planning</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: #1f2937;
+        color: #fff;
+      }
+      .sidebar h4 {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #374151;
+      }
+      .sidebar a {
+        color: #cbd5e1;
+        padding: 15px 20px;
+        display: block;
+        text-decoration: none;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #374151;
+        color: #fff;
+      }
+      .main-content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+      .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+      .metric-icon {
+        font-size: 32px;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Mr. Dad Coffee</h4>
+
+      <a href="index.html">Executive Overview</a>
+      <a href="branch_performance.html">Branch Performance</a>
+      <a href="revenue_analytics.html">Revenue Analytics</a>
+      <a href="cup_volume_and_demand.html">Cup Volume</a>
+      <a href="material_usage_and_cost_control.html">Material Usage</a>
+      <a href="coffee_bean_milk_deep_dive_dashboard.html"
+        >Coffee Bean & Milk Deep Dive</a
+      >
+      <a href="inventory_management.html">Inventory</a>
+      <a href="waste_and_loss_monitoring.html">Waste & Loss</a>
+      <a href="profitabilities_and_pricing_analysis.html">Profitability</a>
+      <a href="staff_productivities.html">Staff Productivity</a>
+      <a href="forecasting.html" class="active">Forecasting</a>
+    </div>
+
+    <div class="main-content">
+      <h2 class="mb-4">Forecasting & Demand Planning</h2>
+
+      <!-- KPI Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Next Month Revenue Forecast</h6>
+                <h4>$158,000</h4>
+                <small class="text-success">+8% vs last month</small>
+              </div>
+              <i class="bi bi-graph-up-arrow metric-icon text-success"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Forecasted Cup Demand</h6>
+                <h4>48,500 cups</h4>
+                <small class="text-primary">All branches</small>
+              </div>
+              <i class="bi bi-cup-straw metric-icon text-primary"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Material Requirement Forecast</h6>
+                <h4>Beans: 9,800 kg</h4>
+                <h4>Milk: 50,000 L</h4>
+                <small class="text-warning">Prepare orders</small>
+              </div>
+              <i class="bi bi-basket metric-icon text-warning"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Staff Requirement Forecast</h6>
+                <h4>72 staff shifts</h4>
+                <small class="text-success">Optimal allocation</small>
+              </div>
+              <i class="bi bi-people-fill metric-icon text-success"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Revenue Forecast Trend</h5>
+            <canvas id="forecastRevenueChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Cup Demand Forecast by Branch</h5>
+            <canvas id="forecastCupChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forecast Table -->
+      <div class="card p-4">
+        <h5 class="mb-3">Forecast Summary Table</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Branch</th>
+                <th>Forecasted Cups</th>
+                <th>Forecasted Beans (kg)</th>
+                <th>Forecasted Milk (L)</th>
+                <th>Staff Shifts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Branch A</td>
+                <td>12,500</td>
+                <td>2,500</td>
+                <td>12,800</td>
+                <td>18</td>
+              </tr>
+              <tr>
+                <td>Branch B</td>
+                <td>14,000</td>
+                <td>2,800</td>
+                <td>14,000</td>
+                <td>20</td>
+              </tr>
+              <tr>
+                <td>Branch C</td>
+                <td>10,500</td>
+                <td>2,100</td>
+                <td>11,000</td>
+                <td>17</td>
+              </tr>
+              <tr>
+                <td>Branch D</td>
+                <td>11,500</td>
+                <td>2,400</td>
+                <td>12,200</td>
+                <td>17</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      new Chart(document.getElementById("forecastRevenueChart"), {
+        type: "line",
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+          datasets: [
+            {
+              label: "Revenue Forecast ($)",
+              data: [135000, 140000, 145000, 150000, 155000, 158000],
+              fill: true,
+              tension: 0.4,
+            },
+          ],
+        },
+      });
+
+      new Chart(document.getElementById("forecastCupChart"), {
+        type: "bar",
+        data: {
+          labels: ["Branch A", "Branch B", "Branch C", "Branch D"],
+          datasets: [
+            { label: "Forecasted Cups", data: [12500, 14000, 10500, 11500] },
+          ],
+        },
+      });
+    </script>
+    <script src="components/timeframe-filter-global.js"></script>
+  </body>
+</html>

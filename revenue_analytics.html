@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee KPI Dashboard – Revenue & Sales Breakdown</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: #1f2937;
+        color: #fff;
+      }
+
+      .sidebar h4 {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #374151;
+      }
+
+      .sidebar a {
+        color: #cbd5e1;
+        padding: 15px 20px;
+        display: block;
+        text-decoration: none;
+      }
+
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #374151;
+        color: #fff;
+      }
+
+      .main-content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+
+      .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .metric-icon {
+        font-size: 30px;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Mr. Dad Coffee</h4>
+      <a href="index.html">Executive Overview</a>
+      <a href="branch_performance.html">Branch Performance</a>
+      <a href="revenue_analytics.html" class="active">Revenue Analytics</a>
+      <a href="cup_volume_and_demand.html">Cup Volume</a>
+      <a href="material_usage_and_cost_control.html">Material Usage</a>
+      <a href="coffee_bean_milk_deep_dive_dashboard.html"
+        >Coffee Bean & Milk Deep Dive</a
+      >
+      <a href="inventory_management.html">Inventory</a>
+      <a href="waste_and_loss_monitoring.html">Waste & Loss</a>
+      <a href="profitabilities_and_pricing_analysis.html">Profitability</a>
+      <a href="staff_productivities.html">Staff Productivity</a>
+      <a href="forecasting.html">Forecasting</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2 class="mb-4">Revenue & Sales Breakdown</h2>
+
+      <!-- KPI Summary -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Total Revenue</h6>
+                <h4>$125,400</h4>
+                <small class="text-success">+8.2% vs last period</small>
+              </div>
+              <i class="bi bi-cash-coin metric-icon text-success"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Transactions</h6>
+                <h4>38,200</h4>
+                <small class="text-primary">Across all branches</small>
+              </div>
+              <i class="bi bi-receipt metric-icon text-primary"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Avg Order Value</h6>
+                <h4>$3.28</h4>
+                <small class="text-success">Increasing</small>
+              </div>
+              <i class="bi bi-bag-check metric-icon text-warning"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Discount Impact</h6>
+                <h4>-$4,200</h4>
+                <small class="text-danger">Revenue given away</small>
+              </div>
+              <i class="bi bi-percent metric-icon text-danger"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Revenue by Product Category</h5>
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Revenue by Time of Day</h5>
+            <canvas id="timeChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Performance -->
+      <div class="card p-4">
+        <h5 class="mb-3">Top Selling Products</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Revenue</th>
+                <th>Cups Sold</th>
+                <th>Contribution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Latte</td>
+                <td>Coffee</td>
+                <td>$28,400</td>
+                <td>9,200</td>
+                <td>22.6%</td>
+              </tr>
+              <tr>
+                <td>Americano</td>
+                <td>Coffee</td>
+                <td>$21,300</td>
+                <td>8,100</td>
+                <td>17.0%</td>
+              </tr>
+              <tr>
+                <td>Matcha Latte</td>
+                <td>Non-Coffee</td>
+                <td>$15,600</td>
+                <td>4,800</td>
+                <td>12.4%</td>
+              </tr>
+              <tr>
+                <td>Croissant</td>
+                <td>Food</td>
+                <td>$9,800</td>
+                <td>3,200</td>
+                <td>7.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      new Chart(document.getElementById("categoryChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["Coffee", "Non-Coffee", "Food"],
+          datasets: [
+            {
+              data: [62, 23, 15],
+            },
+          ],
+        },
+      });
+
+      new Chart(document.getElementById("timeChart"), {
+        type: "line",
+        data: {
+          labels: ["6–9 AM", "9–12 PM", "12–3 PM", "3–6 PM", "6–9 PM"],
+          datasets: [
+            {
+              label: "Revenue ($)",
+              data: [22000, 28000, 26000, 30000, 19400],
+              tension: 0.4,
+              fill: true,
+            },
+          ],
+        },
+      });
+    </script>
+    <script src="components/timeframe-filter-global.js"></script>
+  </body>
+</html>

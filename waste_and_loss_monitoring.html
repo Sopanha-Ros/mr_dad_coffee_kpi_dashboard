@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee KPI Dashboard – Waste & Loss Monitoring</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: #1f2937;
+        color: #fff;
+      }
+      .sidebar h4 {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #374151;
+      }
+      .sidebar a {
+        color: #cbd5e1;
+        padding: 15px 20px;
+        display: block;
+        text-decoration: none;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #374151;
+        color: #fff;
+      }
+      .main-content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+      .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+      .metric-icon {
+        font-size: 32px;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Mr. Dad Coffee</h4>
+      <a href="index.html">Executive Overview</a>
+      <a href="branch_performance.html">Branch Performance</a>
+      <a href="revenue_analytics.html">Revenue Analytics</a>
+      <a href="cup_volume_and_demand.html">Cup Volume</a>
+      <a href="material_usage_and_cost_control.html">Material Usage</a>
+      <a href="coffee_bean_milk_deep_dive_dashboard.html"
+        >Coffee Bean & Milk Deep Dive</a
+      >
+      <a href="inventory_management.html">Inventory</a>
+      <a href="waste_and_loss_monitoring.html" class="active">Waste & Loss</a>
+      <a href="profitabilities_and_pricing_analysis.html">Profitability</a>
+      <a href="staff_productivities.html">Staff Productivity</a>
+      <a href="forecasting.html">Forecasting</a>
+    </div>
+
+    <div class="main-content">
+      <h2 class="mb-4">Waste & Loss Monitoring</h2>
+
+      <!-- KPI Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Total Waste Value</h6>
+                <h4>$4,800</h4>
+                <small class="text-danger">5.3% of material cost</small>
+              </div>
+              <i class="bi bi-trash metric-icon text-danger"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Breakage Loss</h6>
+                <h4>$1,200</h4>
+                <small class="text-warning">Monitor closely</small>
+              </div>
+              <i
+                class="bi bi-exclamation-triangle metric-icon text-warning"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Spillage Loss</h6>
+                <h4>$950</h4>
+                <small class="text-warning">Needs training</small>
+              </div>
+              <i class="bi bi-droplet metric-icon text-warning"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Theft & Shrinkage</h6>
+                <h4>$750</h4>
+                <small class="text-danger">Investigate</small>
+              </div>
+              <i class="bi bi-shield-lock metric-icon text-danger"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Waste Breakdown by Category</h5>
+            <canvas id="wasteCategoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Waste by Branch</h5>
+            <canvas id="wasteBranchChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card p-4">
+        <h5 class="mb-3">Detailed Waste & Loss Table</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Branch</th>
+                <th>Waste Type</th>
+                <th>Quantity Lost</th>
+                <th>Value</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Branch A</td>
+                <td>Spillage</td>
+                <td>15 L</td>
+                <td>$350</td>
+                <td class="text-warning">Training Required</td>
+              </tr>
+              <tr>
+                <td>Branch B</td>
+                <td>Breakage</td>
+                <td>20 units</td>
+                <td>$600</td>
+                <td class="text-warning">Review Process</td>
+              </tr>
+              <tr>
+                <td>Branch C</td>
+                <td>Theft</td>
+                <td>5 units</td>
+                <td>$200</td>
+                <td class="text-danger">Investigate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      new Chart(document.getElementById("wasteCategoryChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["Spillage", "Breakage", "Expired", "Theft"],
+          datasets: [{ data: [950, 1200, 1900, 750] }],
+        },
+      });
+
+      new Chart(document.getElementById("wasteBranchChart"), {
+        type: "bar",
+        data: {
+          labels: ["Branch A", "Branch B", "Branch C", "Branch D"],
+          datasets: [{ label: "Waste ($)", data: [1500, 1600, 1200, 500] }],
+        },
+      });
+    </script>
+    <script src="components/timeframe-filter-global.js"></script>
+  </body>
+</html>

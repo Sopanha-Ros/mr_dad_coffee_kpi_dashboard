@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee KPI Dashboard – Branch Performance</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: #1f2937;
+        color: #fff;
+      }
+
+      .sidebar h4 {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #374151;
+      }
+
+      .sidebar a {
+        color: #cbd5e1;
+        padding: 15px 20px;
+        display: block;
+        text-decoration: none;
+      }
+
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #374151;
+        color: #fff;
+      }
+
+      .main-content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+
+      .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .rank-badge {
+        font-size: 14px;
+        padding: 6px 10px;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Mr. Dad Coffee</h4>
+      <a href="index.html">Executive Overview</a>
+      <a href="branch_performance.html" class="active">Branch Performance</a>
+      <a href="revenue_analytics.html">Revenue Analytics</a>
+      <a href="cup_volume_and_demand.html">Cup Volume</a>
+      <a href="material_usage_and_cost_control.html">Material Usage</a>
+      <a href="coffee_bean_milk_deep_dive_dashboard.html"
+        >Coffee Bean & Milk Deep Dive</a
+      >
+      <a href="inventory_management.html">Inventory</a>
+      <a href="waste_and_loss_monitoring.html">Waste & Loss</a>
+      <a href="profitabilities_and_pricing_analysis.html">Profitability</a>
+      <a href="staff_productivities.html">Staff Productivity</a>
+      <a href="forecasting.html">Forecasting</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2 class="mb-4">Branch Performance Overview</h2>
+
+      <!-- Summary Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="card p-3">
+            <h6>Top Performing Branch</h6>
+            <h4>Branch A</h4>
+            <small class="text-success"
+              ><i class="bi bi-arrow-up"></i> Highest Revenue</small
+            >
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <h6>Lowest Performing Branch</h6>
+            <h4>Branch D</h4>
+            <small class="text-danger"
+              ><i class="bi bi-arrow-down"></i> Lowest Profit Margin</small
+            >
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card p-3">
+            <h6>Average Branch Profit Margin</h6>
+            <h4>41.8%</h4>
+            <small class="text-primary">Across All Branches</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+          <div class="card p-4">
+            <h5>Revenue by Branch</h5>
+            <canvas id="revenueBranchChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card p-4">
+            <h5>Profit Margin by Branch</h5>
+            <canvas id="marginChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Branch Performance Table -->
+      <div class="card p-4">
+        <h5 class="mb-3">Branch Performance Ranking</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Rank</th>
+                <th>Branch</th>
+                <th>Revenue</th>
+                <th>Cups Sold</th>
+                <th>Profit</th>
+                <th>Profit Margin</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="rank-badge bg-success text-white">#1</span>
+                </td>
+                <td>Branch A</td>
+                <td>$42,500</td>
+                <td>16,200</td>
+                <td>$19,800</td>
+                <td>46.6%</td>
+                <td><span class="badge bg-success">Excellent</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="rank-badge bg-primary text-white">#2</span>
+                </td>
+                <td>Branch B</td>
+                <td>$33,200</td>
+                <td>13,100</td>
+                <td>$13,600</td>
+                <td>41.0%</td>
+                <td><span class="badge bg-primary">Good</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge bg-warning text-dark">#3</span></td>
+                <td>Branch C</td>
+                <td>$28,400</td>
+                <td>11,400</td>
+                <td>$11,000</td>
+                <td>38.7%</td>
+                <td><span class="badge bg-warning">Watch</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge bg-danger text-white">#4</span></td>
+                <td>Branch D</td>
+                <td>$21,300</td>
+                <td>8,200</td>
+                <td>$6,900</td>
+                <td>32.4%</td>
+                <td><span class="badge bg-danger">Action Needed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      new Chart(document.getElementById("revenueBranchChart"), {
+        type: "bar",
+        data: {
+          labels: ["Branch A", "Branch B", "Branch C", "Branch D"],
+          datasets: [
+            {
+              label: "Revenue ($)",
+              data: [42500, 33200, 28400, 21300],
+            },
+          ],
+        },
+      });
+
+      new Chart(document.getElementById("marginChart"), {
+        type: "radar",
+        data: {
+          labels: ["Branch A", "Branch B", "Branch C", "Branch D"],
+          datasets: [
+            {
+              label: "Profit Margin %",
+              data: [46.6, 41.0, 38.7, 32.4],
+            },
+          ],
+        },
+      });
+    </script>
+    <script src="components/timeframe-filter-global.js"></script>
+  </body>
+</html>

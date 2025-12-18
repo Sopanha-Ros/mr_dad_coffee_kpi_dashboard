@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee KPI Dashboard – Inventory Management</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      body {
+        background-color: #f4f6f9;
+        font-family: "Segoe UI", sans-serif;
+      }
+      .sidebar {
+        width: 260px;
+        height: 100vh;
+        position: fixed;
+        background: #1f2937;
+        color: #fff;
+      }
+      .sidebar h4 {
+        padding: 20px;
+        text-align: center;
+        border-bottom: 1px solid #374151;
+      }
+      .sidebar a {
+        color: #cbd5e1;
+        padding: 15px 20px;
+        display: block;
+        text-decoration: none;
+      }
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #374151;
+        color: #fff;
+      }
+      .main-content {
+        margin-left: 260px;
+        padding: 25px;
+      }
+      .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+      .metric-icon {
+        font-size: 32px;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h4>Mr. Dad Coffee</h4>
+      <a href="index.html">Executive Overview</a>
+      <a href="branch_performance.html">Branch Performance</a>
+      <a href="revenue_analytics.html">Revenue Analytics</a>
+      <a href="cup_volume_and_demand.html">Cup Volume</a>
+      <a href="material_usage_and_cost_control.html">Material Usage</a>
+      <a href="coffee_bean_milk_deep_dive_dashboard.html"
+        >Coffee Bean & Milk Deep Dive</a
+      >
+      <a href="inventory_management.html" class="active">Inventory</a>
+      <a href="waste_and_loss_monitoring.html">Waste & Loss</a>
+      <a href="profitabilities_and_pricing_analysis.html">Profitability</a>
+      <a href="staff_productivities.html">Staff Productivity</a>
+      <a href="forecasting.html">Forecasting</a>
+    </div>
+
+    <div class="main-content">
+      <h2 class="mb-4">Inventory Management & Replenishment</h2>
+
+      <!-- KPI Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Total Inventory Value</h6>
+                <h4>$125,400</h4>
+                <small class="text-primary">Across all branches</small>
+              </div>
+              <i class="bi bi-boxes metric-icon text-primary"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Days of Cover</h6>
+                <h4>12 days</h4>
+                <small class="text-warning">Needs monitoring</small>
+              </div>
+              <i class="bi bi-calendar3 metric-icon text-warning"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Reorder Alerts</h6>
+                <h4>5 Items</h4>
+                <small class="text-danger">Action required</small>
+              </div>
+              <i class="bi bi-bell-fill metric-icon text-danger"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card p-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6>Stock-Out Risks</h6>
+                <h4>2 Branches</h4>
+                <small class="text-danger">High risk</small>
+              </div>
+              <i class="bi bi-exclamation-triangle metric-icon text-danger"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Inventory Levels by Branch</h5>
+            <canvas id="inventoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card p-4">
+            <h5>Stock Age Analysis</h5>
+            <canvas id="stockAgeChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="card p-4">
+        <h5 class="mb-3">Detailed Inventory & Replenishment</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Item</th>
+                <th>Branch</th>
+                <th>Current Stock</th>
+                <th>Min Stock</th>
+                <th>Reorder Level</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Coffee Beans</td>
+                <td>Branch A</td>
+                <td>450 kg</td>
+                <td>200 kg</td>
+                <td>250 kg</td>
+                <td class="text-danger">Reorder</td>
+              </tr>
+              <tr>
+                <td>Milk</td>
+                <td>Branch B</td>
+                <td>2,500 L</td>
+                <td>1,000 L</td>
+                <td>1,200 L</td>
+                <td class="text-warning">Monitor</td>
+              </tr>
+              <tr>
+                <td>Cups & Lids</td>
+                <td>Branch C</td>
+                <td>1,200 units</td>
+                <td>500 units</td>
+                <td>600 units</td>
+                <td class="text-success">OK</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      new Chart(document.getElementById("inventoryChart"), {
+        type: "bar",
+        data: {
+          labels: ["Branch A", "Branch B", "Branch C", "Branch D"],
+          datasets: [
+            { label: "Coffee Beans (kg)", data: [450, 500, 400, 350] },
+            { label: "Milk (L)", data: [2500, 2800, 2300, 2100] },
+            { label: "Cups & Lids", data: [1200, 1500, 1100, 900] },
+          ],
+        },
+      });
+
+      new Chart(document.getElementById("stockAgeChart"), {
+        type: "line",
+        data: {
+          labels: ["0-3 days", "4-7 days", "8-14 days", "15+ days"],
+          datasets: [
+            {
+              label: "Stock Age (units)",
+              data: [3200, 1800, 900, 400],
+              fill: true,
+              tension: 0.4,
+            },
+          ],
+        },
+      });
+    </script>
+    <script src="components/timeframe-filter-global.js"></script>
+  </body>
+</html>
