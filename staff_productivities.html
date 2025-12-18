@@ -57,12 +57,54 @@
         font-size: 32px;
         opacity: 0.85;
       }
+
+      /* Responsive: collapse sidebar on small screens */
+      .sidebar-overlay {
+        display: none;
+      }
+      .no-scroll {
+        overflow: hidden;
+      }
+      @media (max-width: 767.98px) {
+        .sidebar {
+          transform: translateX(-110%);
+          z-index: 1045;
+          height: 100vh;
+          transition: transform 0.25s ease;
+        }
+        .sidebar.show {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-left: 0 !important;
+          padding: 16px;
+        }
+        .sidebar-overlay {
+          display: none;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.45);
+          z-index: 1040;
+        }
+        .sidebar-overlay.show {
+          display: block;
+        }
+      }
     </style>
   </head>
   <body>
     <!-- Sidebar -->
     <div class="sidebar">
-      <h4>Mr. Dad Coffee</h4>
+      <h4>
+        Mr. Dad Coffee
+        <button
+          id="sidebarClose"
+          class="btn btn-sm btn-light d-md-none position-absolute top-0 end-0 m-2"
+          aria-label="Close sidebar"
+        >
+          <i class="bi bi-x"></i>
+        </button>
+      </h4>
       <a href="index.html">Executive Overview</a>
       <a href="branch_performance.html">Branch Performance</a>
       <a href="revenue_analytics.html">Revenue Analytics</a>
@@ -78,7 +120,16 @@
       <a href="forecasting.html">Forecasting</a>
     </div>
 
+    <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+
     <div class="main-content">
+      <button
+        id="sidebarToggle"
+        class="btn btn-outline-primary d-md-none mb-3"
+        aria-label="Open sidebar"
+      >
+        <i class="bi bi-list"></i>
+      </button>
       <h2 class="mb-4">Staff Productivity & Operational Efficiency</h2>
 
       <!-- KPI Cards -->
@@ -226,6 +277,36 @@
         },
       });
     </script>
+    <script>
+      (function () {
+        const sidebar = document.querySelector(".sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        const openBtn = document.getElementById("sidebarToggle");
+        const closeBtn = document.getElementById("sidebarClose");
+
+        function openSidebar() {
+          sidebar && sidebar.classList.add("show");
+          overlay && overlay.classList.add("show");
+          document.body.classList.add("no-scroll");
+        }
+        function closeSidebar() {
+          sidebar && sidebar.classList.remove("show");
+          overlay && overlay.classList.remove("show");
+          document.body.classList.remove("no-scroll");
+        }
+
+        openBtn && openBtn.addEventListener("click", openSidebar);
+        closeBtn && closeBtn.addEventListener("click", closeSidebar);
+        overlay && overlay.addEventListener("click", closeSidebar);
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 768) {
+            closeSidebar();
+          }
+        });
+      })();
+    </script>
+
     <script src="components/timeframe-filter-global.js"></script>
   </body>
 </html>
